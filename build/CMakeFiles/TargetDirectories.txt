@@ -1,0 +1,3 @@
+D:/Documents/A_CODE/redis-mini/build/CMakeFiles/main.dir
+D:/Documents/A_CODE/redis-mini/build/CMakeFiles/edit_cache.dir
+D:/Documents/A_CODE/redis-mini/build/CMakeFiles/rebuild_cache.dir

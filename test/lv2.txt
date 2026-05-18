@@ -1,0 +1,123 @@
+# LEVEL 2 TEST CASES
+
+## CASE 1 — Integer Increment
+
+INPUT:
+SET counter 10
+INCR counter
+GET counter
+
+EXPECTED:
+OK
+11
+
+## CASE 2 — Integer Decrement
+
+INPUT:
+SET hp 100
+DECR hp
+GET hp
+
+EXPECTED:
+OK
+99
+
+## CASE 3 — Increment Non-Integer
+
+INPUT:
+SET name watermelon
+INCR name
+
+EXPECTED:
+ERR wrong type
+
+## CASE 4 — Increment Missing Key
+
+INPUT:
+INCR visits
+GET visits
+
+EXPECTED:
+1
+
+## CASE 5 — LPUSH and LRANGE
+
+INPUT:
+LPUSH tasks homework
+LPUSH tasks gym
+LRANGE tasks
+
+EXPECTED:
+OK
+OK
+gym homework
+
+## CASE 6 — LPOP
+
+INPUT:
+LPUSH nums one
+LPUSH nums two
+LPOP nums
+LRANGE nums
+
+EXPECTED:
+OK
+OK
+two
+one
+
+## CASE 7 — LPOP Empty List
+
+INPUT:
+LPOP empty
+
+EXPECTED:
+(nil)
+
+## CASE 8 — Wrong List Operation
+
+INPUT:
+SET x hello
+LPUSH x world
+
+EXPECTED:
+ERR wrong type
+
+## CASE 9 — Mixed Types
+
+INPUT:
+SET age 20
+LPUSH tasks code
+GET age
+LRANGE tasks
+
+EXPECTED:
+20
+code
+
+## CASE 10 — Large List
+
+INPUT:
+Push 10,000 items
+
+EXPECTED:
+No crash
+Correct order maintained
+
+## CASE 11 — Negative Integer
+
+INPUT:
+SET score -5
+INCR score
+
+EXPECTED:
+-4
+
+## CASE 12 — Integer Overflow
+
+INPUT:
+SET x 2147483647
+INCR x
+
+EXPECTED:
+ERR overflow

@@ -1,0 +1,71 @@
+# LEVEL 4 TEST CASES
+
+## CASE 1 — Concurrent Increment
+
+100 threads:
+INCR counter
+
+EXPECTED:
+100
+
+## CASE 2 — Concurrent Read/Write
+
+THREAD A:
+SET score 10
+
+THREAD B:
+GET score
+
+EXPECTED:
+No crash
+Consistent behavior
+
+## CASE 3 — Simultaneous LPUSH
+
+50 threads:
+LPUSH queue item
+
+EXPECTED:
+50 items stored
+
+## CASE 4 — Client Disconnect During Write
+
+Disconnect while sending command
+
+EXPECTED:
+Server stable
+
+## CASE 5 — Race Condition Detection
+
+Run:
+1000 concurrent INCR operations repeatedly
+
+EXPECTED:
+Always correct final value
+
+## CASE 6 — Deadlock Prevention
+
+Simulate simultaneous access
+
+EXPECTED:
+No deadlock
+
+## CASE 7 — High Load Stress Test
+
+1000 concurrent clients
+
+EXPECTED:
+No crash
+Reasonable latency
+
+## CASE 8 — Mutex Correctness
+
+Disable mutex intentionally
+
+EXPECTED:
+Observe inconsistent results
+
+Enable mutex
+
+EXPECTED:
+Stable results

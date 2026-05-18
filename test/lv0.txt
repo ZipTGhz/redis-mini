@@ -1,0 +1,111 @@
+# LEVEL 0 TEST CASES
+
+## CASE 1 - Basic SET/GET
+
+INPUT:
+SET name watermelon
+GET name
+
+EXPECTED:
+OK
+watermelon
+
+## CASE 2 - Overwrite Existing Key
+
+INPUT:
+SET age 20
+SET age 21
+GET age
+
+EXPECTED:
+OK
+OK
+21
+
+## CASE 3 - Missing Key
+
+INPUT:
+GET unknown
+
+EXPECTED:
+(nil)
+
+## CASE 4 - Delete Existing Key
+
+INPUT:
+SET city hanoi
+DEL city
+GET city
+
+EXPECTED:
+OK
+1
+(nil)
+
+## CASE 5 - Delete Missing Key
+
+INPUT:
+DEL missing
+
+EXPECTED:
+0
+
+## CASE 6 - Exists
+
+INPUT:
+SET language cpp
+EXISTS language
+EXISTS python
+
+EXPECTED:
+OK
+1
+0
+
+## CASE 8 - Unknown Command
+
+INPUT:
+HELLO
+
+EXPECTED:
+ERR: Unknown command!
+
+## CASE 9 - Wrong Argument Count
+
+INPUT:
+SET onlykey
+
+EXPECTED:
+ERR: Wrong number of args
+
+## CASE 10 - Case Sensitivity
+
+INPUT:
+SET Name Alice
+GET Name
+GET name
+
+EXPECTED:
+OK
+Alice
+(nil)
+
+## CASE 11 - Large Value
+
+INPUT:
+SET large aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+GET large
+
+EXPECTED:
+OK
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+## CASE 12 - Spaces Handling
+
+INPUT:
+SET    x     100
+GET x
+
+EXPECTED:
+OK
+100

@@ -1,0 +1,80 @@
+# LEVEL 3 TEST CASES
+
+## CASE 1 — Single Client Connection
+
+CLIENT:
+GET missing
+
+EXPECTED:
+(nil)
+
+## CASE 2 — Multiple Sequential Clients
+
+CLIENT 1:
+SET user alice
+
+CLIENT 2:
+GET user
+
+EXPECTED:
+alice
+
+## CASE 3 — Client Disconnect
+
+CLIENT:
+Connect
+Disconnect immediately
+
+EXPECTED:
+Server remains alive
+
+## CASE 4 — Invalid Packet
+
+CLIENT SENDS:
+Random binary garbage
+
+EXPECTED:
+ERR invalid request
+Server does not crash
+
+## CASE 5 — Long Command
+
+CLIENT SENDS:
+SET huge [1MB string]
+
+EXPECTED:
+Handled safely
+
+## CASE 6 — Multiple Commands
+
+CLIENT:
+SET a 1
+GET a
+DEL a
+GET a
+
+EXPECTED:
+1
+1
+(nil)
+
+## CASE 7 — Reconnect
+
+CLIENT 1:
+SET token abc
+
+Disconnect
+
+CLIENT 2:
+GET token
+
+EXPECTED:
+abc
+
+## CASE 8 — Many Connections
+
+100 clients connect sequentially
+
+EXPECTED:
+Server stable
+No memory leak

@@ -1,0 +1,26 @@
+[
+{
+  "directory": "D:/Documents/A_CODE/redis-mini/build",
+  "command": "D:\\msys64\\mingw64\\bin\\g++.exe -g -o CMakeFiles\\main.dir\\main.cpp.obj -c D:\\Documents\\A_CODE\\redis-mini\\main.cpp",
+  "file": "D:/Documents/A_CODE/redis-mini/main.cpp",
+  "output": "D:/Documents/A_CODE/redis-mini/build/CMakeFiles/main.dir/main.cpp.obj"
+},
+{
+  "directory": "D:/Documents/A_CODE/redis-mini/build",
+  "command": "D:\\msys64\\mingw64\\bin\\g++.exe -g -o CMakeFiles\\main.dir\\parser\\parser.cpp.obj -c D:\\Documents\\A_CODE\\redis-mini\\parser\\parser.cpp",
+  "file": "D:/Documents/A_CODE/redis-mini/parser/parser.cpp",
+  "output": "D:/Documents/A_CODE/redis-mini/build/CMakeFiles/main.dir/parser/parser.cpp.obj"
+},
+{
+  "directory": "D:/Documents/A_CODE/redis-mini/build",
+  "command": "D:\\msys64\\mingw64\\bin\\g++.exe -g -o CMakeFiles\\main.dir\\executor\\executor.cpp.obj -c D:\\Documents\\A_CODE\\redis-mini\\executor\\executor.cpp",
+  "file": "D:/Documents/A_CODE/redis-mini/executor/executor.cpp",
+  "output": "D:/Documents/A_CODE/redis-mini/build/CMakeFiles/main.dir/executor/executor.cpp.obj"
+},
+{
+  "directory": "D:/Documents/A_CODE/redis-mini/build",
+  "command": "D:\\msys64\\mingw64\\bin\\g++.exe -g -o CMakeFiles\\main.dir\\database\\database.cpp.obj -c D:\\Documents\\A_CODE\\redis-mini\\database\\database.cpp",
+  "file": "D:/Documents/A_CODE/redis-mini/database/database.cpp",
+  "output": "D:/Documents/A_CODE/redis-mini/build/CMakeFiles/main.dir/database/database.cpp.obj"
+}
+]

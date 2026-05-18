@@ -1,0 +1,95 @@
+# LEVEL 1 TEST CASES
+
+## CASE 1 — Save and Reload
+
+SESSION 1:
+SET user alice
+SAVE
+EXIT
+
+SESSION 2:
+GET user
+
+EXPECTED:
+alice
+
+## CASE 2 — Multiple Keys Persistence
+
+SESSION 1:
+SET a 1
+SET b 2
+SET c 3
+SAVE
+
+SESSION 2:
+GET a
+GET b
+GET c
+
+EXPECTED:
+1
+2
+3
+
+## CASE 3 — Empty Database Save
+
+INPUT:
+SAVE
+
+EXPECTED:
+OK
+
+## CASE 4 — Corrupted File Handling
+
+DATABASE FILE:
+abc
+===
+
+name
+x=y=z
+
+EXPECTED:
+App does not crash
+Invalid lines skipped
+
+## CASE 5 — Overwrite and Save
+
+SESSION 1:
+SET score 10
+SAVE
+SET score 20
+SAVE
+
+SESSION 2:
+GET score
+
+EXPECTED:
+20
+
+## CASE 6 — Persistence After Delete
+
+SESSION 1:
+SET token abc
+DEL token
+SAVE
+
+SESSION 2:
+GET token
+
+EXPECTED:
+(nil)
+
+## CASE 7 — Large Dataset
+
+INPUT:
+Insert 10,000 keys
+SAVE
+Reload
+
+EXPECTED:
+All keys restored correctly
+
+## CASE 8 — Missing Database File
+
+EXPECTED:
+App starts successfully with empty database

@@ -1,0 +1,81 @@
+# LEVEL 5 TEST CASES
+
+## CASE 1 — Basic Expiration
+
+INPUT:
+SET session abc EX 3
+GET session
+(wait 4 seconds)
+GET session
+
+EXPECTED:
+abc
+(nil)
+
+## CASE 2 — Access Before Expiration
+
+INPUT:
+SET token xyz EX 10
+(wait 5 seconds)
+GET token
+
+EXPECTED:
+xyz
+
+## CASE 3 — Expired Key Deleted Automatically
+
+INPUT:
+SET cache data EX 1
+(wait 2 seconds)
+EXISTS cache
+
+EXPECTED:
+0
+
+## CASE 4 — Expiration Override
+
+INPUT:
+SET temp x EX 5
+SET temp y EX 20
+
+EXPECTED:
+TTL updated correctly
+
+## CASE 5 — Invalid TTL
+
+INPUT:
+SET a b EX -1
+
+EXPECTED:
+ERR invalid expiration
+
+## CASE 6 — Multiple Expiring Keys
+
+INPUT:
+SET a 1 EX 1
+SET b 2 EX 3
+
+(wait 2 seconds)
+
+GET a
+GET b
+
+EXPECTED:
+(nil)
+2
+
+## CASE 7 — Persistence with TTL
+
+Save database with expiring key
+Reload later after expiration
+
+EXPECTED:
+Expired key not restored
+
+## CASE 8 — Large Number of Expiring Keys
+
+Insert 10000 TTL keys
+
+EXPECTED:
+Cleanup works correctly
+No major slowdown
